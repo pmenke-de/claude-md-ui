@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.claude-md-ui/
+test-results/
+playwright-report/
+blob-report/
+*.tsbuildinfo

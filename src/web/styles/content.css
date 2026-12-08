@@ -1,0 +1,518 @@
+/* Document typography: the editor and read-only previews share `.doc-content`. */
+
+.doc-content {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  font-family: var(--font-text);
+  font-size: var(--text-size);
+  line-height: var(--text-line);
+  color: var(--text);
+  outline: none;
+  overflow-wrap: break-word;
+  caret-color: var(--accent);
+}
+
+.doc-content > :first-child {
+  margin-top: 0;
+}
+
+.doc-content p {
+  margin: 0.7em 0;
+}
+
+.doc-content h1,
+.doc-content h2,
+.doc-content h3,
+.doc-content h4,
+.doc-content h5,
+.doc-content h6 {
+  margin: 1.7em 0 0.5em;
+  font-weight: 680;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  scroll-margin-top: 64px;
+}
+
+.doc-content h1 {
+  margin-top: 0.6em;
+  font-size: 2em;
+  letter-spacing: -0.02em;
+}
+
+.doc-content h2 {
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.45em;
+}
+
+.doc-content h3 {
+  font-size: 1.2em;
+}
+
+.doc-content h4 {
+  font-size: 1.05em;
+}
+
+.doc-content h5,
+.doc-content h6 {
+  font-size: 1em;
+  color: var(--text-muted);
+}
+
+.doc-content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: text;
+}
+
+.doc-content a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.doc-content.is-mod-pressed a,
+.doc-content.is-mod-pressed .raw-chip[data-kind='wikilink'] {
+  cursor: pointer;
+}
+
+.doc-content .link-broken {
+  color: var(--danger);
+  text-decoration: underline wavy color-mix(in srgb, var(--danger) 70%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.doc-content a.link-broken > img {
+  outline: 2px dashed color-mix(in srgb, var(--danger) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.doc-content a > img {
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.doc-content strong {
+  font-weight: 650;
+}
+
+.doc-content ul,
+.doc-content ol {
+  margin: 0.6em 0;
+  padding-left: 1.6em;
+}
+
+.doc-content li {
+  margin: 0.2em 0;
+}
+
+.doc-content li > p,
+.doc-content li[data-checked] > div > p {
+  margin: 0;
+}
+
+.doc-content :is(ul, ol)[data-spread='true'] > li > p,
+.doc-content :is(ul, ol)[data-spread='true'] > li[data-checked] > div > p {
+  margin: 0.5em 0;
+}
+
+.doc-content li::marker {
+  color: var(--text-faint);
+}
+
+.doc-content ol > li::marker {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Task items: in task lists and mixed into bullet/ordered lists. */
+.doc-content ul[data-type='taskList'] {
+  padding-left: 0.2em;
+  list-style: none;
+}
+
+.doc-content li[data-checked] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55em;
+  list-style: none;
+}
+
+.doc-content :is(ul, ol):not([data-type='taskList']) > li[data-checked] {
+  margin-left: -1.5em;
+}
+
+.doc-content li[data-checked] > label {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: calc(var(--text-line) * 1em);
+  user-select: none;
+}
+
+.doc-content li[data-checked] > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.doc-content li[data-checked] input[type='checkbox'] {
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.doc-content li[data-checked='true'] > div > p {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
+}
+
+.doc-content blockquote {
+  margin: 1em 0;
+  padding: 0.1em 1.1em;
+  border-left: 3px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.doc-content hr {
+  height: 0;
+  margin: 2.2em 0;
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.doc-content hr.ProseMirror-selectednode {
+  border-top-color: var(--accent);
+}
+
+.doc-content img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  border-radius: var(--radius-sm);
+}
+
+.doc-content img.ProseMirror-selectednode {
+  outline: 2px solid var(--accent);
+}
+
+/* inline code */
+.doc-content :not(pre) > code {
+  padding: 0.12em 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--bg-code);
+  font-size: 0.86em;
+}
+
+/* ---------- code blocks ---------- */
+
+.doc-content .code-block,
+.doc-content pre {
+  margin: 1.1em 0;
+}
+
+.doc-content .code-block {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-code);
+}
+
+.doc-content .code-block pre {
+  margin: 0;
+}
+
+.doc-content pre {
+  overflow-x: auto;
+  padding: 0.9em 1.1em;
+  font-size: 13.5px;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.doc-content pre code {
+  font-size: inherit;
+  background: none;
+}
+
+.code-block-header {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease);
+}
+
+.code-block:hover .code-block-header,
+.code-block:focus-within .code-block-header,
+.code-block-header:focus-within {
+  opacity: 1;
+}
+
+.code-block-language {
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* highlight.js classes from lowlight */
+.doc-content .hljs-keyword,
+.doc-content .hljs-selector-tag,
+.doc-content .hljs-built_in,
+.doc-content .hljs-literal,
+.doc-content .hljs-type {
+  color: var(--hl-keyword);
+}
+
+.doc-content .hljs-string,
+.doc-content .hljs-regexp,
+.doc-content .hljs-addition,
+.doc-content .hljs-template-tag {
+  color: var(--hl-string);
+}
+
+.doc-content .hljs-number,
+.doc-content .hljs-symbol,
+.doc-content .hljs-bullet {
+  color: var(--hl-number);
+}
+
+.doc-content .hljs-comment,
+.doc-content .hljs-quote {
+  color: var(--hl-comment);
+  font-style: italic;
+}
+
+.doc-content .hljs-title,
+.doc-content .hljs-section,
+.doc-content .hljs-name {
+  color: var(--hl-title);
+}
+
+.doc-content .hljs-attr,
+.doc-content .hljs-attribute,
+.doc-content .hljs-variable,
+.doc-content .hljs-params,
+.doc-content .hljs-property {
+  color: var(--hl-attr);
+}
+
+.doc-content .hljs-meta,
+.doc-content .hljs-deletion {
+  color: var(--hl-meta);
+}
+
+/* ---------- tables ---------- */
+
+.doc-content table {
+  width: auto;
+  min-width: 50%;
+  margin: 1.2em 0;
+  border-collapse: collapse;
+  font-size: 0.93em;
+  line-height: 1.5;
+}
+
+.doc-content .tableWrapper {
+  overflow-x: auto;
+}
+
+.doc-content th,
+.doc-content td {
+  position: relative;
+  min-width: 4em;
+  padding: 0.45em 0.8em;
+  border: 1px solid var(--border-strong);
+  vertical-align: top;
+}
+
+.doc-content th {
+  background: var(--bg-pane);
+  font-weight: 620;
+  text-align: left;
+}
+
+.doc-content th > p,
+.doc-content td > p {
+  margin: 0;
+}
+
+.doc-content .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-selected);
+  pointer-events: none;
+}
+
+/* ---------- opaque Markdown ---------- */
+
+.doc-content .raw-block {
+  position: relative;
+  margin: 1em 0;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg-code) 55%, transparent);
+}
+
+.doc-content .raw-block pre {
+  margin: 0;
+  padding: 0.7em 1em;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+
+.raw-block-label {
+  position: absolute;
+  top: -0.75em;
+  left: 0.8em;
+  padding: 0 0.45em;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-faint);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.doc-content .raw-block[data-kind='frontmatter'] {
+  border-style: solid;
+  border-color: var(--border);
+}
+
+.doc-content .raw-chip,
+.doc-content .raw-inline {
+  display: inline-block;
+  padding: 0 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--bg-code);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  line-height: 1.5;
+  vertical-align: 0.06em;
+  white-space: pre-wrap;
+}
+
+.doc-content .raw-chip[data-kind='wikilink'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-text);
+  font-size: 0.92em;
+  cursor: text;
+}
+
+.doc-content .raw-chip[data-kind='wikilink']::before {
+  content: '[[';
+  opacity: 0.45;
+}
+
+.doc-content .raw-chip[data-kind='wikilink']::after {
+  content: ']]';
+  opacity: 0.45;
+}
+
+.doc-content .raw-chip[data-kind='wikilink'].is-embed::before {
+  content: '![[';
+}
+
+.doc-content .raw-chip[data-kind='wikilink'].is-broken {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.doc-content .raw-chip[data-kind='footnote'] {
+  padding: 0 0.3em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.7em;
+  vertical-align: super;
+}
+
+.doc-content .raw-chip[data-kind='callout'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.doc-content .raw-chip.ProseMirror-selectednode {
+  outline: 2px solid var(--accent);
+}
+
+/* ---------- editor states ---------- */
+
+.doc-content p.is-empty:first-child::before,
+.doc-content .is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.doc-content .is-flashing {
+  animation: flash 1.6s ease-out;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes flash {
+  0%,
+  35% {
+    background: var(--flash);
+    box-shadow: 0 0 0 6px var(--flash);
+  }
+}
+
+.doc-content ::selection {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.ProseMirror-gapcursor::after {
+  border-top-color: var(--text);
+}
+
+/* ---------- read-only previews ---------- */
+
+.doc-content.is-preview {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.doc-content.is-preview h1 {
+  font-size: 1.45em;
+  margin-top: 0;
+}
+
+.doc-content.is-preview h2 {
+  font-size: 1.25em;
+  margin-top: 0.4em;
+}
+
+.doc-content.is-preview h3,
+.doc-content.is-preview h4 {
+  font-size: 1.08em;
+  margin-top: 0.4em;
+}
+
+.doc-content.is-preview pre.raw-block {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 12px;
+}

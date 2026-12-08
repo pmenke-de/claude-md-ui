@@ -1,0 +1,209 @@
+/* Identifier references and file-name mentions */
+
+.ref-mark {
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.ref-mark:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* Read-only text: the mark itself is clickable; in the editor only with Cmd/Ctrl. */
+.ref-mark {
+  cursor: pointer;
+}
+
+.ProseMirror .ref-mark {
+  cursor: text;
+}
+
+.ProseMirror.is-mod-pressed .ref-mark {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+/* ---------- hover card ---------- */
+
+.hover-card.is-ref {
+  max-height: 420px;
+}
+
+.hover-card > :not(.hover-card-body) {
+  flex: none;
+}
+
+.hover-card.is-ref .hover-card-more {
+  margin-top: 6px;
+}
+
+.ref-card-title {
+  gap: 8px;
+}
+
+.ref-card-id {
+  flex: none;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.ref-card-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ref-card-doc {
+  color: var(--text-muted);
+}
+
+.ref-kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.ref-kv dt {
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.ref-kv dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.ref-kv dd > p {
+  margin: 0;
+}
+
+.ref-preview-empty {
+  color: var(--text-faint);
+}
+
+.ref-card-alternatives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-top: 6px;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.ref-card-alternative {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ref-card-alternative:hover {
+  text-decoration: underline;
+}
+
+/* ---------- sidebar panel ---------- */
+
+.refs-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.refs-section h3 {
+  margin: 0 0 6px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.refs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.refs-item > button,
+.refs-place {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.refs-item > button:hover,
+.refs-place:hover {
+  background: var(--bg-hover, var(--accent-soft));
+}
+
+.refs-id {
+  flex: none;
+  min-width: 2.6em;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.refs-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.refs-count {
+  flex: none;
+  color: var(--text-faint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.refs-places {
+  margin: 2px 0 6px 1.2em;
+  padding: 0;
+  border-left: 1px solid var(--border);
+  list-style: none;
+}
+
+.refs-place {
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12.5px;
+}
+
+.refs-place-doc {
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.refs-place-context {
+  color: var(--text-muted);
+}
+
+.refs-empty {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 12.5px;
+}

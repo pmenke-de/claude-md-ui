@@ -1,0 +1,259 @@
+.tree {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 180px;
+}
+
+.tree-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px 6px 10px;
+}
+
+.tree-filter {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text-faint);
+}
+
+.tree-filter:focus-within {
+  border-color: var(--accent);
+}
+
+.tree-filter input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+}
+
+.tree-list {
+  flex: 1;
+  overflow: auto;
+  padding: 4px 6px 16px;
+}
+
+.tree-empty {
+  padding: 12px 10px;
+  color: var(--text-faint);
+}
+
+.tree-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding-right: 6px;
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  outline-offset: -2px;
+}
+
+.tree-row:hover {
+  background: var(--bg-hover);
+}
+
+.tree-folder {
+  color: var(--text-muted);
+  font-weight: 550;
+}
+
+.tree-folder .tree-label {
+  flex: 1;
+}
+
+.chevron {
+  color: var(--text-faint);
+  transition: transform var(--duration) var(--ease);
+}
+
+.chevron.is-open {
+  transform: rotate(90deg);
+}
+
+.tree-doc {
+  padding-left: 10px;
+}
+
+.tree-doc-text {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  margin-left: 18px;
+}
+
+.tree-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-filename {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-doc.is-active {
+  background: var(--bg-selected);
+}
+
+.tree-doc.is-active .tree-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tree-badges {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-accent {
+  background: var(--claude);
+  color: #fff;
+}
+
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--claude);
+}
+
+.tree-more {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.tree-row:hover .tree-more,
+.tree-row:focus-visible .tree-more {
+  display: inline-flex;
+}
+
+.tree-more:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.tree-row-input {
+  cursor: default;
+}
+
+.tree-row-input:hover {
+  background: none;
+}
+
+.tree-input {
+  flex: 1;
+  padding: 2px 0;
+}
+
+.tree-input input {
+  width: 100%;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  outline: 0;
+  background: var(--bg-elevated);
+}
+
+.tree-input-error {
+  padding: 3px 2px 0;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.tree-trash {
+  border-top: 1px solid var(--border);
+  padding: 6px;
+  max-height: 40%;
+  overflow: auto;
+}
+
+.tree-trash-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.tree-trash-toggle:hover {
+  background: var(--bg-hover);
+}
+
+.tree-trash ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree-trash li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 26px;
+  font-size: 12.5px;
+}
+
+.trash-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
